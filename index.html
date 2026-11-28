@@ -82,6 +82,7 @@ html.hc .pc{background:#000!important;color:#fff!important;border-color:#fff}
 .sl.on{transform:scale(1);opacity:1;filter:none;box-shadow:0 40px 70px -25px rgba(40,0,79,.55)}
 .sl img,.sl .ph{width:100%;height:100%;display:block;object-fit:cover}
 .sl img{transition:transform 1.6s cubic-bezier(.22,1,.36,1)}.sl.on:hover img{transform:scale(1.04)}
+.sl.wt::after{content:"Foto sendo publicada…";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font:700 1.2rem Fredoka,var(--ff);background:#28004f;text-align:center;padding:1rem}
 .sl .ph{display:grid;place-items:center;color:#fff;font:700 clamp(1.2rem,3vw,2rem) Fredoka,var(--ff);text-align:center;padding:2rem}
 .zm{position:absolute;inset:0;width:100%;height:100%;background:transparent;border:0;cursor:pointer;border-radius:inherit}
 .sl.on .zm.z{cursor:zoom-in}
@@ -211,7 +212,7 @@ html.hc .ring{display:none}@keyframes spin{to{transform:rotate(360deg)}}
 <div class="head"><span class="kick">Iniciativas</span><h2 id="t-proj">Projetos dentro do ALETA</h2><p>Quatro frentes que ganham vida dentro do nosso guarda-chuva.</p></div>
 <div class="grid">
 <article class="pc v1"><div class="ic" aria-hidden="true">🏠</div><h3>A Casa do Leo</h3><p>Uma experiência lúdica de aprendizagem e letramento para crianças.</p></article>
-<article class="pc v2"><div class="ic" aria-hidden="true">✨</div><h3>REALCE</h3><p>Geração de PEI com Inteligência Artificial visando diminuir carga dos professores do AEE</p></article>
+<article class="pc v2"><div class="ic" aria-hidden="true">✨</div><h3>REALCE</h3><p>Recursos que destacam e fortalecem o processo de leitura e escrita.</p></article>
 <article class="pc v3"><div class="ic" aria-hidden="true">🤖</div><h3>ACAAC.IA</h3><p>Inteligência artificial a serviço da comunicação e da aprendizagem acessível.</p></article>
 <article class="pc v4"><div class="ic" aria-hidden="true">🎲</div><h3>10 Jogos do CEEL</h3><p>Jogos em formato digital para praticar alfabetização de forma divertida.</p></article>
 </div></div></section>
@@ -292,15 +293,16 @@ $("tts").onclick=()=>{if(speechSynthesis.speaking){stopTTS();return}
   const u=new SpeechSynthesisUtterance($("main").innerText);u.lang="pt-BR";u.onend=()=>$("tts").setAttribute("aria-pressed","false");speechSynthesis.speak(u);$("tts").setAttribute("aria-pressed","true")};
 
 /* carrossel */
-let items=[],list=[],idx=0,paused=false,hold=false;
+let items=[],list=[],idx=0,paused=false,hold=false;const pv={};
+function track(im,file,box){let n=0;im.onload=()=>box&&box.classList.remove("wt");im.onerror=()=>{if(box)box.classList.add("wt");if(++n<=30)setTimeout(()=>{im.src="fotos/"+file+"?v="+Date.now()},6000)};im.src=pv[file]||"fotos/"+file}
 function motionOff(){return P.nm||matchMedia("(prefers-reduced-motion: reduce)").matches}
 function center(){const s=$("tr").children[idx];if(s)$("tr").style.transform="translateX("+($("stg").clientWidth/2-(s.offsetLeft+s.offsetWidth/2))+"px)"}
 function render(){
   const tr=$("tr");tr.textContent="";
-  list=items.length?items.map(i=>({img:"fotos/"+i.file,cap:i.caption||""})):DEF.map(d=>({bg:d[1],cap:d[0],ph:1}));
+  list=items.length?items.map(i=>({file:i.file,img:pv[i.file]||"fotos/"+i.file,cap:i.caption||""})):DEF.map(d=>({bg:d[1],cap:d[0],ph:1}));
   list.forEach((it,i)=>{const s=document.createElement("div");s.className="sl"+(it.ph?"":" rl");s.setAttribute("role","group");s.setAttribute("aria-roledescription","slide");s.setAttribute("aria-label",(i+1)+" de "+list.length);
     if(it.ph){const p=document.createElement("div");p.className="ph";p.style.background=it.bg;p.textContent=it.cap;s.appendChild(p)}
-    else{const im=document.createElement("img");im.src=it.img;im.alt=it.cap||"Foto de evento do Projeto ALETA";im.draggable=false;im.loading=i<2?"eager":"lazy";s.appendChild(im)}
+    else{const im=document.createElement("img");im.alt=it.cap||"Foto de evento do Projeto ALETA";im.draggable=false;im.loading=i<2?"eager":"lazy";track(im,it.file,s);s.appendChild(im)}
     const b=document.createElement("button");b.className="zm"+(it.ph?"":" z");b.onclick=()=>{if(i!==idx)go(i);else if(!it.ph)openLb(i)};s.appendChild(b);
     if(!it.ph){const z=document.createElement("span");z.className="zi";z.setAttribute("aria-hidden","true");z.textContent="⤢";s.appendChild(z)}
     tr.appendChild(s)});
@@ -378,7 +380,7 @@ function setup(){
 function panel(){
   if(!CFG().token){setup();return}
   bx.innerHTML='<h2>Fotos dos eventos</h2><label for="cp">Descrição da foto (legenda e texto para leitores de tela)</label><input type="text" id="cp" placeholder="Ex.: Oficina com professores na UPE Garanhuns"><label for="fl">Escolher fotos</label><input type="file" id="fl" accept="image/*" multiple><div class="err" id="er" role="alert"></div><button class="btn b1" id="up">Enviar para o carrossel</button> <button class="btn gr" id="out">Sair</button><div class="th" id="th"></div><p class="note">O site leva cerca de 1 minuto para mostrar as mudanças. <button class="lk" id="rt" style="color:var(--r)">Trocar token</button></p>';
-  items.forEach(it=>{const d=document.createElement("div"),im=document.createElement("img"),b=document.createElement("button");im.src="fotos/"+it.file;im.alt=it.caption||"Foto enviada";b.textContent="×";b.setAttribute("aria-label","Remover foto"+(it.caption?": "+it.caption:""));
+  items.forEach(it=>{const d=document.createElement("div"),im=document.createElement("img"),b=document.createElement("button");im.alt=it.caption||"Foto enviada";track(im,it.file,null);b.textContent="×";b.setAttribute("aria-label","Remover foto"+(it.caption?": "+it.caption:""));
     b.onclick=async()=>{if(!confirm("Remover esta foto?"))return;msg("Removendo...");
       try{const f=await(await gh("fotos/"+it.file,"GET")).json();await gh("fotos/"+it.file,"DELETE",{message:"Remove foto",sha:f.sha});
         const {list,sha}=await readList();await writeList(list.filter(x=>x.file!==it.file),sha,"Atualiza galeria");items=items.filter(x=>x.file!==it.file);render();panel();msg("Foto removida.",1)}
@@ -388,9 +390,9 @@ function panel(){
   $("up").onclick=async()=>{const fs=[...$("fl").files];if(!fs.length){msg("Selecione ao menos uma foto.");return}
     $("up").disabled=true;const added=[],cap=$("cp").value.trim();
     try{let n=0;for(const f of fs){msg("Enviando "+(++n)+" de "+fs.length+"...");const name=Date.now()+"-"+Math.random().toString(36).slice(2,6)+".jpg";
-        await gh("fotos/"+name,"PUT",{message:"Adiciona foto de evento",content:await shrink(f)});added.push({file:name,caption:cap})}
+        const b64=await shrink(f);pv[name]="data:image/jpeg;base64,"+b64;await gh("fotos/"+name,"PUT",{message:"Adiciona foto de evento",content:b64});added.push({file:name,caption:cap})}
       const {list,sha}=await readList();await writeList(added.slice().reverse().concat(list),sha,"Atualiza galeria");
-      items=added.slice().reverse().concat(list);render();panel();msg("Fotos publicadas! Aparecem para todos em cerca de 1 minuto.",1)}
+      items=added.slice().reverse().concat(list);render();panel();msg("Fotos enviadas! Aparecem para todos quando o GitHub terminar de publicar (de 1 a 3 minutos).",1)}
     catch(e){msg("Erro: "+e.message+(added.length?" (algumas fotos já foram enviadas)":""));$("up").disabled=false}}}
 </script>
 </body>
