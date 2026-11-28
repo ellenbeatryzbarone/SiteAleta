@@ -26,15 +26,15 @@ a{color:var(--r)}
 .skip{position:absolute;left:1rem;top:-4rem;background:#ffeb3b;color:#000;padding:.8rem 1.2rem;font-weight:800;z-index:100;border-radius:0 0 10px 10px;transition:top .2s}.skip:focus{top:0}
 .wrap{max-width:1120px;margin:auto;padding:0 1.25rem}
 /* nav */
-header.top{position:sticky;top:0;z-index:30;background:var(--bg2);border-bottom:4px solid var(--p);border-image:linear-gradient(90deg,#28004f,#c40000,#ff7f00) 1}
-html.hc header.top{border-image:none;border-color:#fff}
+header.top{position:sticky;top:0;z-index:30;background:#fff;border-bottom:4px solid var(--p);border-image:linear-gradient(90deg,#28004f,#c40000,#ff7f00) 1;transition:box-shadow .3s}header.top.sc{box-shadow:0 8px 24px rgba(40,0,79,.18)}
+html.hc header.top{border-image:none;border-color:#000}html.hc nav a{color:#000}html.hc nav a:hover{background:#ffeb3b;color:#000}html.hc .mb{color:#000;border-color:#000}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:4.2rem}
 .brand img{display:block;height:2.9rem;width:auto;background:#fff;border-radius:.6rem;padding:.2rem .6rem}
 nav ul{display:flex;gap:.3rem;list-style:none;padding:0}
-nav a{display:block;padding:.55rem .9rem;border-radius:99px;color:var(--tx);text-decoration:none;font-weight:800;font-size:.95rem}
+nav a{display:block;padding:.55rem .9rem;border-radius:99px;color:#28004f;text-decoration:none;font-weight:800;font-size:.95rem;transition:background .25s,transform .25s}nav a:hover{transform:translateY(-2px)}
 nav a:hover{background:var(--o);color:#28004f}
-.mb{display:none;background:var(--p);color:#fff;border:2px solid #fff;border-radius:.7rem;padding:.55rem 1rem;font:800 1rem var(--ff);cursor:pointer}
-@media(max-width:820px){.mb{display:block}nav ul{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;background:var(--bg2);padding:.8rem 1.25rem 1.2rem;border-bottom:4px solid var(--p)}nav ul.on{display:flex}}
+.mb{display:none;background:#fff;color:#28004f;border:2px solid #28004f;border-radius:.7rem;padding:.55rem 1rem;font:800 1rem var(--ff);cursor:pointer}
+@media(max-width:820px){.mb{display:block}nav ul{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;background:#fff;padding:.8rem 1.25rem 1.2rem;border-bottom:4px solid var(--p)}nav ul.on{display:flex}}
 /* hero */
 .hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#28004f,#4b0a6b 55%,#8a0a2a);color:#fff;padding:4.5rem 0 5.5rem}
 html.hc .hero{background:#000;border-bottom:3px solid #fff}
@@ -42,7 +42,7 @@ html.hc .hero{background:#000;border-bottom:3px solid #fff}
 @media(max-width:860px){.hero .wrap{grid-template-columns:1fr;text-align:center}}
 .eyebrow{display:inline-block;background:rgba(255,255,255,.16);padding:.4rem 1rem;border-radius:99px;font-weight:800;font-size:.8rem;letter-spacing:.07em;margin-bottom:1rem}
 .hero h1{font-size:clamp(2.2rem,5.5vw,4rem)}.hero h1 span{color:#ffb74d}
-.hero p{font-size:1.15rem;margin:1.2rem auto 1.8rem;max-width:34rem}
+.hero p{font-size:1.15rem;margin:1.2rem 0 1.8rem;max-width:34rem}@media(max-width:860px){.hero p{margin-inline:auto}}
 .btn{display:inline-block;padding:.85rem 1.7rem;border-radius:99px;font:800 1rem var(--ff);text-decoration:none;border:3px solid transparent;cursor:pointer;transition:transform .2s}
 .btn:hover{transform:translateY(-3px)}.b1{background:var(--o);color:#28004f}.b2{background:transparent;color:#fff;border-color:#fff}
 html.hc .b1{background:#ffeb3b;color:#000}
@@ -51,7 +51,7 @@ html.hc .b1{background:#ffeb3b;color:#000}
 .o1{width:14rem;height:14rem;background:#e30000;left:-4rem;bottom:-4rem}.o2{width:5.5rem;height:5.5rem;background:var(--o);right:6%;top:8%;animation-delay:-3s}
 html.hc .orb{display:none}
 @keyframes fl{50%{transform:translateY(-1.5rem)}}
-.lg{background:#fff;border-radius:2rem;padding:1.6rem;box-shadow:0 25px 60px rgba(0,0,0,.35);max-width:30rem;margin:auto;animation:fl 7s ease-in-out infinite}.lg img{width:100%;height:auto;display:block}
+.lg{background:none;padding:0;max-width:34rem;margin:auto;animation:fl 7s ease-in-out infinite}.lg img{width:100%;height:auto;display:block;filter:drop-shadow(0 18px 28px rgba(0,0,0,.4))}
 /* seções */
 section{padding:5rem 0}.alt{background:var(--bg2)}
 .head{text-align:center;max-width:42rem;margin:0 auto 3rem}
@@ -75,22 +75,82 @@ html.hc .stat{background:#000!important;color:#fff!important;border-color:#fff}
 .pc.v1{background:linear-gradient(145deg,#28004f,#6a1b9a)}.pc.v2{background:linear-gradient(145deg,#b30000,#e33a2c)}.pc.v3{background:linear-gradient(145deg,#ff7f00,#ffa938);color:#28004f}.pc.v4{background:linear-gradient(145deg,#4a1a0a,#8a3a1a)}
 html.hc .pc{background:#000!important;color:#fff!important;border-color:#fff}
 /* carrossel */
-.car{position:relative;border-radius:1.6rem;overflow:hidden;box-shadow:var(--sh);aspect-ratio:16/9;background:#28004f;border:3px solid var(--ln)}
-.tr{display:flex;height:100%;transition:transform .7s cubic-bezier(.65,0,.35,1)}.sl{min-width:100%;height:100%;position:relative}
-.sl img{width:100%;height:100%;object-fit:cover;display:block}.sl .ph{width:100%;height:100%;display:grid;place-items:center;color:#fff;font:700 clamp(1.2rem,3vw,2rem) Fredoka,var(--ff);text-align:center;padding:2rem}
-.cap{position:absolute;left:0;right:0;bottom:0;padding:2.5rem 1.5rem 1.2rem;background:linear-gradient(transparent,rgba(20,0,40,.88));color:#fff;font-weight:800}
-.ar{position:absolute;top:50%;transform:translateY(-50%);width:3rem;height:3rem;border-radius:50%;border:3px solid #28004f;background:#fff;color:#28004f;font-size:1.5rem;cursor:pointer;z-index:2}.ar:hover{background:var(--o)}
-.pv{left:.8rem}.nx{right:.8rem}
-.ctl{display:flex;align-items:center;justify-content:center;gap:.8rem;margin-top:1rem;flex-wrap:wrap}
-.pp{background:var(--p);color:#fff;border:2px solid #fff;border-radius:99px;padding:.45rem 1.1rem;font:800 .9rem var(--ff);cursor:pointer}
-html.hc .pp{border-color:#ffeb3b}
-.dots{display:flex;gap:.5rem}.dots button{width:1.1rem;height:1.1rem;padding:0;border-radius:99px;border:2px solid var(--mut);background:transparent;cursor:pointer}.dots button[aria-current="true"]{width:2.2rem;background:var(--r);border-color:var(--r)}
+.gal{position:relative;width:100vw;margin-left:calc(50% - 50vw)}
+.stage{position:relative;overflow:hidden;padding:1.4rem 0 1.6rem}
+.tr{display:flex;gap:1.3rem;transition:transform .95s cubic-bezier(.22,1,.36,1);will-change:transform}
+.sl{flex:0 0 min(80vw,880px);aspect-ratio:16/10;border-radius:1.9rem;overflow:hidden;position:relative;background:#28004f;transform:scale(.86);opacity:.4;filter:saturate(.7) blur(1px);transition:transform .95s cubic-bezier(.22,1,.36,1),opacity .7s,filter .7s,box-shadow .7s;box-shadow:0 10px 20px -10px rgba(40,0,79,.3)}
+.sl.on{transform:scale(1);opacity:1;filter:none;box-shadow:0 40px 70px -25px rgba(40,0,79,.55)}
+.sl img,.sl .ph{width:100%;height:100%;display:block;object-fit:cover}
+.sl img{transition:transform 1.6s cubic-bezier(.22,1,.36,1)}.sl.on:hover img{transform:scale(1.04)}
+.sl .ph{display:grid;place-items:center;color:#fff;font:700 clamp(1.2rem,3vw,2rem) Fredoka,var(--ff);text-align:center;padding:2rem}
+.zm{position:absolute;inset:0;width:100%;height:100%;background:transparent;border:0;cursor:pointer;border-radius:inherit}
+.sl.on .zm.z{cursor:zoom-in}
+.zi{position:absolute;right:1rem;bottom:1rem;width:2.8rem;height:2.8rem;border-radius:50%;background:rgba(255,255,255,.78);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#28004f;display:none;place-items:center;font-size:1.2rem;pointer-events:none;opacity:0;transform:scale(.8);transition:.4s}
+.sl.on.rl .zi{display:grid}.sl.on:hover .zi,.sl.on:focus-within .zi{opacity:1;transform:none}
+.ar{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:3.2rem;height:3.2rem;border-radius:50%;border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#28004f;font-size:1.6rem;line-height:1;cursor:pointer;box-shadow:0 8px 24px rgba(40,0,79,.25);transition:transform .25s,background .25s}
+.ar:hover{background:#fff;transform:translateY(-50%) scale(1.1)}.pv{left:max(1rem,calc(50% - 440px - 5.5rem))}.nx{right:max(1rem,calc(50% - 440px - 5.5rem))}
+@media(max-width:760px){.ar{display:none}.sl{flex-basis:84vw}}
+html.hc .ar{background:#fff;color:#000;border:3px solid #000}
+.capt{text-align:center;font:600 1.2rem/1.4 Fredoka,var(--ff);min-height:2.4rem;color:var(--hd);margin:0 auto 1.2rem;max-width:42rem;padding:0 1.25rem}
+.capt.f{animation:fi .6s both}
+.ctl{display:flex;justify-content:center;align-items:center;gap:.7rem}
+.pill{display:flex;align-items:center;background:rgba(40,0,79,.92);border-radius:99px;padding:.2rem .7rem;backdrop-filter:blur(10px)}
+html.hc .pill,html.hc .pp{background:#000;border:2px solid #ffeb3b}
+.dots{display:flex;align-items:center}
+.dots button{background:none;border:0;padding:.7rem .22rem;cursor:pointer}
+.dots .b{display:block;width:.55rem;height:.55rem;border-radius:99px;background:rgba(255,255,255,.5);position:relative;overflow:hidden;transition:width .6s cubic-bezier(.22,1,.36,1)}
+.dots .b i{position:absolute;inset:0;background:#fff;transform-origin:left;transform:scaleX(0)}
+.dots button[aria-current="true"] .b{width:2.6rem;background:rgba(255,255,255,.35)}
+.dots .run button[aria-current="true"] i{animation:prog 5.5s linear both}
+.dots.hold button[aria-current="true"] i{animation-play-state:paused}
+.dots:not(.run) button[aria-current="true"] i{transform:scaleX(1)}
+.pp{width:2.7rem;height:2.7rem;border-radius:50%;background:rgba(40,0,79,.92);color:#fff;border:0;font-size:.85rem;cursor:pointer;transition:transform .25s}.pp:hover{transform:scale(1.1)}
+@keyframes prog{to{transform:scaleX(1)}}@keyframes fi{from{opacity:0;transform:translateY(8px)}}
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:90;background:rgba(12,0,26,.93);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:none;place-items:center;padding:3.5rem 1rem 4.5rem}.lb.on{display:grid;animation:fi .35s both}
+.lb figure{max-width:94vw;text-align:center}.lb img{max-width:94vw;max-height:76vh;border-radius:1.2rem;box-shadow:0 30px 80px rgba(0,0,0,.6);object-fit:contain}.lb img.a{animation:zin .5s cubic-bezier(.22,1,.36,1) both}
+.lb figcaption{color:#fff;font:600 1.1rem Fredoka,var(--ff);margin-top:1rem;max-width:40rem;margin-inline:auto}
+@keyframes zin{from{opacity:0;transform:scale(.94)}}
+.lb button{position:absolute;width:3.2rem;height:3.2rem;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.14);color:#fff;font-size:1.5rem;cursor:pointer;backdrop-filter:blur(10px);transition:background .25s,transform .25s}.lb button:hover{background:rgba(255,255,255,.3);transform:scale(1.08)}
+.lbx{top:max(1rem,env(safe-area-inset-top,0px));right:1rem}.lbp{left:1rem;top:50%;margin-top:-1.6rem}.lbq{right:1rem;top:50%;margin-top:-1.6rem}
+.lbk{position:absolute;bottom:1.4rem;left:0;right:0;text-align:center;color:#fff;font-weight:800;letter-spacing:.1em}
+@media(max-width:700px){.lbp,.lbq{top:auto;bottom:1rem;margin:0}.lbk{bottom:1.6rem}}
 /* contato */
 .ct{background:linear-gradient(135deg,#28004f,#8a0a2a);color:#fff;text-align:center;border-radius:2rem;padding:3.5rem 1.5rem;border:3px solid transparent}
 html.hc .ct{background:#000;border-color:#fff}
 .ct h2{font-size:clamp(1.8rem,4vw,2.6rem)}.ct p{max-width:34rem;margin:1rem auto 1.6rem}
 footer{background:#4a1a0a;color:#fff;text-align:center;padding:2rem 1.25rem;font-size:.92rem}html.hc footer{border-top:3px solid #fff}
 .lk{background:none;border:0;color:#ffb74d;font:inherit;text-decoration:underline;cursor:pointer;padding:.2rem}
+/* parceiros */
+.lgh{text-align:center;color:var(--hd);font-size:1.15rem;margin:2.2rem 0 1rem}.lgh:first-of-type{margin-top:0}
+.logos{display:flex;flex-wrap:wrap;justify-content:center;gap:1.2rem}
+.lt{background:transparent;padding:1rem 1.6rem;width:15rem;height:10rem;display:flex;align-items:center;justify-content:center}
+.lt.w{width:22rem}.lt img{max-width:100%;max-height:100%;object-fit:contain;transition:transform .4s cubic-bezier(.22,1,.36,1)}
+.lt:hover{transform:translateY(-6px)}.lt:hover img{transform:scale(1.07)}
+.lt{transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s}
+#parceiros{background:#fffaf5;color:#2a1a3a;--hd:#28004f;--mut:#5b4a6b;--r:#c40000}
+@media(max-width:520px){.lt,.lt.w{width:100%}}
+/* animações */
+.prog{position:fixed;top:0;left:0;right:0;height:5px;z-index:120;background:linear-gradient(90deg,#28004f,#c40000,#ff7f00);transform-origin:left;transform:scaleX(0)}
+html.js .rv{opacity:0}
+html.js .rv.in{opacity:1;animation:up .85s cubic-bezier(.22,1,.36,1) var(--d,0s) backwards}
+html.nomo .rv{opacity:1!important;transform:none!important}
+@media (prefers-reduced-motion:reduce){html.js .rv{opacity:1!important;transform:none!important}}
+.hero{background-size:200% 200%;animation:bg 14s ease-in-out infinite alternate}@keyframes bg{to{background-position:100% 100%}}
+.hero .eyebrow,.hero h1,.hero p,.hero .cta{animation:up .9s cubic-bezier(.22,1,.36,1) both}
+.hero h1{animation-delay:.12s}.hero p{animation-delay:.26s}.hero .cta{animation-delay:.4s}
+.hero .lg{animation:pop 1.1s cubic-bezier(.22,1,.36,1) .2s both,fl 7s ease-in-out 1.3s infinite;position:relative}
+@keyframes up{from{opacity:0;transform:translateY(30px)}}@keyframes pop{from{opacity:0;transform:scale(.85) rotate(-3deg)}}
+.o3{width:3.2rem;height:3.2rem;background:#fff;left:46%;top:10%;animation-delay:-5s}
+.ring{position:absolute;width:44rem;max-width:90vw;aspect-ratio:1;right:-12rem;top:-8rem;border:3px dashed rgba(255,255,255,.18);border-radius:50%;animation:spin 60s linear infinite}
+html.hc .ring{display:none}@keyframes spin{to{transform:rotate(360deg)}}
+.btn{position:relative;overflow:hidden}.btn::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);transition:left .7s}.btn:hover::after{left:130%}
+.card,.pc,.stat{transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s}
+.card:hover,.stat:hover{transform:translateY(-8px)}.card:hover{box-shadow:0 22px 40px rgba(40,0,79,.22)}
+.pc:hover{transform:translateY(-10px) scale(1.02);box-shadow:0 26px 44px rgba(0,0,0,.28)}
+.card:hover .ic,.pc:hover .ic{animation:wig .7s}@keyframes wig{25%{transform:rotate(-14deg) scale(1.2)}60%{transform:rotate(10deg) scale(1.2)}}
+.brand img{transition:transform .35s}.brand:hover img{transform:scale(1.05) rotate(-1.5deg)}
+.acb{animation:pl 2.8s ease-out 2s 3}@keyframes pl{0%{box-shadow:0 0 0 0 rgba(21,101,192,.7)}100%{box-shadow:0 0 0 22px rgba(21,101,192,0)}}
 /* acessibilidade */
 .acb{position:fixed;left:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:60;width:3.4rem;height:3.4rem;border-radius:50%;background:#1565c0;color:#fff;border:3px solid #fff;font-size:1.6rem;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.4)}
 .acp{position:fixed;left:1rem;bottom:calc(5.2rem + env(safe-area-inset-bottom,0px));z-index:60;width:min(19rem,calc(100vw - 2rem));background:var(--bg2);color:var(--tx);border:3px solid #1565c0;border-radius:1.2rem;padding:1.1rem;box-shadow:0 12px 36px rgba(0,0,0,.4);display:none}.acp.on{display:block}
@@ -110,24 +170,25 @@ footer{background:#4a1a0a;color:#fff;text-align:center;padding:2rem 1.25rem;font
 </style>
 </head>
 <body>
+<div class="prog" id="prog" aria-hidden="true"></div>
 <a class="skip" href="#main">Pular para o conteúdo principal</a>
 
 <header class="top"><div class="wrap bar">
 <a class="brand" href="#topo" aria-label="Projeto ALETA, ir para o início"><img src="logo.png" alt="Projeto ALETA"></a>
 <nav aria-label="Menu principal">
 <button class="mb" id="mb" aria-expanded="false" aria-controls="mn">Menu</button>
-<ul id="mn"><li><a href="#sobre">Sobre</a></li><li><a href="#pilares">Pilares</a></li><li><a href="#projetos">Projetos</a></li><li><a href="#galeria">Eventos</a></li><li><a href="#contato">Contato</a></li></ul>
+<ul id="mn"><li><a href="#sobre">Sobre</a></li><li><a href="#pilares">Pilares</a></li><li><a href="#projetos">Projetos</a></li><li><a href="#galeria">Eventos</a></li><li><a href="#parceiros">Parceiros</a></li><li><a href="#contato">Contato</a></li></ul>
 </nav></div></header>
 
 <main id="main" tabindex="-1">
 <section class="hero" id="topo" style="padding-top:4.5rem" aria-labelledby="h1">
-<div class="orb o1" aria-hidden="true"></div><div class="orb o2" aria-hidden="true"></div>
+<div class="ring" aria-hidden="true"></div><div class="orb o1" aria-hidden="true"></div><div class="orb o2" aria-hidden="true"></div><div class="orb o3" aria-hidden="true"></div>
 <div class="wrap"><div>
 <span class="eyebrow">UFPE × UPE · EXTENSÃO E PESQUISA</span>
 <h1 id="h1">Alfabetizar <span>Letrando</span> com tecnologia assistiva</h1>
 <p>Ferramentas e práticas pedagógicas inclusivas que apoiam a leitura, a escrita e as funções executivas de crianças com deficiência.</p>
 <div class="cta"><a class="btn b1" href="#projetos">Conheça os projetos</a><a class="btn b2" href="#galeria">Ver eventos</a></div></div>
-<div><div class="lg"><img src="logo.png" alt="Logotipo do Projeto ALETA: órbitas coloridas em vermelho, laranja e marrom com esferas roxas e vermelha"></div></div></div>
+<div><div class="lg"><img src="logos/logo-branco.png" alt="Logotipo do Projeto ALETA: órbitas e esferas em branco ao lado do nome Projeto ALETA"></div></div></div>
 </section>
 
 <section id="sobre" aria-labelledby="t-sobre"><div class="wrap">
@@ -135,7 +196,7 @@ footer{background:#4a1a0a;color:#fff;text-align:center;padding:2rem 1.25rem;font
 <div class="sobre"><div>
 <p><strong>ALETA</strong> significa <em>Alfabetizar Letrando: Tecnologia Assistiva e Aprendizagem de Estudantes com Deficiência</em>. Criamos e aplicamos tecnologias assistivas para apoiar a alfabetização e o letramento, sempre ouvindo professores, pesquisadores e famílias.</p>
 <p>Nosso trabalho une pesquisa, formação e prática em sala de aula, para que cada estudante aprenda no seu ritmo e com as ferramentas certas.</p></div>
-<ul class="stats"><li class="stat"><b>2</b>universidades parceiras</li><li class="stat"><b>4</b>projetos integrados</li><li class="stat"><b>PEI</b>plano educacional individualizado</li><li class="stat"><b aria-hidden="true">🌍</b>atuação internacional</li></ul></div>
+<ul class="stats"><li class="stat"><b data-n="2">2</b>universidades parceiras</li><li class="stat"><b data-n="4">4</b>projetos integrados</li><li class="stat"><b>PEI</b>plano educacional individualizado</li><li class="stat"><b aria-hidden="true">🌍</b>atuação internacional</li></ul></div>
 </div></section>
 
 <section class="alt" id="pilares" aria-labelledby="t-pil"><div class="wrap">
@@ -157,9 +218,28 @@ footer{background:#4a1a0a;color:#fff;text-align:center;padding:2rem 1.25rem;font
 
 <section class="alt" id="galeria" aria-labelledby="t-gal"><div class="wrap">
 <div class="head"><span class="kick">Galeria</span><h2 id="t-gal">Nossos eventos</h2><p>Momentos de pesquisa, formação e troca com a comunidade.</p></div>
-<div role="region" aria-roledescription="carrossel" aria-label="Fotos dos eventos do Projeto ALETA">
-<div class="car"><button class="ar pv" id="pv" aria-label="Foto anterior">‹</button><button class="ar nx" id="nx" aria-label="Próxima foto">›</button><div class="tr" id="tr" aria-live="off"></div></div>
-<div class="ctl"><button class="pp" id="pp" aria-pressed="false">⏸ Pausar</button><div class="dots" id="dots"></div></div></div>
+<div class="gal" id="gal" role="region" aria-roledescription="carrossel" aria-label="Fotos dos eventos do Projeto ALETA">
+<div class="stage" id="stg"><div class="tr" id="tr" aria-live="off"></div>
+<button class="ar pv" id="pv" aria-label="Foto anterior">‹</button><button class="ar nx" id="nx" aria-label="Próxima foto">›</button></div>
+<p class="capt" id="capt"></p>
+<div class="ctl"><div class="pill"><div class="dots" id="dots"></div></div><button class="pp" id="pp" aria-pressed="false" aria-label="Pausar carrossel"><span id="ppi" aria-hidden="true">❚❚</span></button></div>
+</div>
+</div></section>
+
+<section id="parceiros" aria-labelledby="t-par"><div class="wrap">
+<div class="head"><span class="kick">Parceiros</span><h2 id="t-par">Quem realiza e apoia</h2><p>Instituições que tornam o Projeto ALETA possível.</p></div>
+<h3 class="lgh">Realização</h3>
+<div class="logos">
+<div class="lt"><img src="logos/ufpe.png" alt="Universidade Federal de Pernambuco (UFPE)" loading="lazy"></div>
+<div class="lt"><img src="logos/upe.png" alt="Universidade de Pernambuco (UPE)" loading="lazy"></div></div>
+<h3 class="lgh">Apoio</h3>
+<div class="logos">
+<div class="lt w"><img src="logos/mcti.png" alt="Ministério da Ciência, Tecnologia e Inovação – Governo Federal, União e Reconstrução" loading="lazy"></div>
+<div class="lt"><img src="logos/finep.png" alt="Finep – Inovação e Pesquisa" loading="lazy"></div></div>
+<h3 class="lgh">Marcas do projeto</h3>
+<div class="logos">
+<div class="lt"><img src="logos/hexagonos.png" alt="Marca com quatro hexágonos coloridos e ícones de deficiência visual, mobilidade, saúde e braille" loading="lazy"></div>
+<div class="lt"><img src="logos/rede.png" alt="Marca com perfil de rosto estilizado ligado a circuitos e pontos conectados" loading="lazy"></div></div>
 </div></section>
 
 <section id="contato" aria-labelledby="t-ct"><div class="wrap"><div class="ct">
@@ -176,6 +256,11 @@ footer{background:#4a1a0a;color:#fff;text-align:center;padding:2rem 1.25rem;font
 <button id="hc" aria-pressed="false">Alto contraste</button><button id="dy" aria-pressed="false">Fonte legível</button>
 <button id="sp" aria-pressed="false">Mais espaçamento</button><button id="nm" aria-pressed="false">Sem animações</button>
 <button id="tts" class="wide" aria-pressed="false">🔊 Ouvir a página</button><button id="rs" class="wide">Restaurar padrão</button></div></div>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto ampliada">
+<button class="lbx" id="lbx" aria-label="Fechar foto ampliada">✕</button><button class="lbp" id="lbp" aria-label="Foto anterior">‹</button>
+<figure><img id="lbi" alt=""><figcaption id="lbc"></figcaption></figure>
+<button class="lbq" id="lbq" aria-label="Próxima foto">›</button><div class="lbk" id="lbk" aria-live="polite"></div></div>
 
 <div class="md" id="md"><div class="bx" id="bx" role="dialog" aria-modal="true" aria-label="Área administrativa" tabindex="-1"></div></div>
 
@@ -207,31 +292,58 @@ $("tts").onclick=()=>{if(speechSynthesis.speaking){stopTTS();return}
   const u=new SpeechSynthesisUtterance($("main").innerText);u.lang="pt-BR";u.onend=()=>$("tts").setAttribute("aria-pressed","false");speechSynthesis.speak(u);$("tts").setAttribute("aria-pressed","true")};
 
 /* carrossel */
-let items=[],idx=0,timer=null,paused=false,hover=false;
+let items=[],list=[],idx=0,paused=false,hold=false;
 function motionOff(){return P.nm||matchMedia("(prefers-reduced-motion: reduce)").matches}
+function center(){const s=$("tr").children[idx];if(s)$("tr").style.transform="translateX("+($("stg").clientWidth/2-(s.offsetLeft+s.offsetWidth/2))+"px)"}
 function render(){
   const tr=$("tr");tr.textContent="";
-  const list=items.length?items.map(i=>({img:"fotos/"+i.file,cap:i.caption||""})):DEF.map(d=>({bg:d[1],cap:d[0],ph:1}));
-  list.forEach((it,i)=>{const s=document.createElement("div");s.className="sl";s.setAttribute("role","group");s.setAttribute("aria-roledescription","slide");s.setAttribute("aria-label",(i+1)+" de "+list.length);
+  list=items.length?items.map(i=>({img:"fotos/"+i.file,cap:i.caption||""})):DEF.map(d=>({bg:d[1],cap:d[0],ph:1}));
+  list.forEach((it,i)=>{const s=document.createElement("div");s.className="sl"+(it.ph?"":" rl");s.setAttribute("role","group");s.setAttribute("aria-roledescription","slide");s.setAttribute("aria-label",(i+1)+" de "+list.length);
     if(it.ph){const p=document.createElement("div");p.className="ph";p.style.background=it.bg;p.textContent=it.cap;s.appendChild(p)}
-    else{const im=document.createElement("img");im.src=it.img;im.alt=it.cap||"Foto de evento do Projeto ALETA";im.loading=i?"lazy":"eager";s.appendChild(im);
-      if(it.cap){const c=document.createElement("div");c.className="cap";c.setAttribute("aria-hidden","true");c.textContent=it.cap;s.appendChild(c)}}
+    else{const im=document.createElement("img");im.src=it.img;im.alt=it.cap||"Foto de evento do Projeto ALETA";im.draggable=false;im.loading=i<2?"eager":"lazy";s.appendChild(im)}
+    const b=document.createElement("button");b.className="zm"+(it.ph?"":" z");b.onclick=()=>{if(i!==idx)go(i);else if(!it.ph)openLb(i)};s.appendChild(b);
+    if(!it.ph){const z=document.createElement("span");z.className="zi";z.setAttribute("aria-hidden","true");z.textContent="⤢";s.appendChild(z)}
     tr.appendChild(s)});
-  const n=list.length;if(idx>=n)idx=0;
-  $("dots").textContent="";for(let i=0;i<n;i++){const d=document.createElement("button");d.setAttribute("aria-label","Ir para a foto "+(i+1)+" de "+n);d.onclick=()=>{go(i);auto()};$("dots").appendChild(d)}
-  go(idx)}
-function go(i){const k=$("tr").children,n=k.length;idx=(i+n)%n;$("tr").style.transform="translateX(-"+idx*100+"%)";
-  [...k].forEach((s,j)=>s.setAttribute("aria-hidden",j!==idx));[...$("dots").children].forEach((d,j)=>d.setAttribute("aria-current",j===idx))}
-function auto(){clearInterval(timer);timer=null;const off=paused||motionOff();$("tr").setAttribute("aria-live",off?"polite":"off");
-  $("pp").textContent=off?"▶ Iniciar":"⏸ Pausar";$("pp").setAttribute("aria-pressed",off);
-  if(!off&&!hover)timer=setInterval(()=>go(idx+1),5000)}
-$("pp").onclick=()=>{paused=motionOff()?false:!paused;if(motionOff()){P.nm=0;applyP();return}auto()};
-$("pv").onclick=()=>{go(idx-1);auto()};$("nx").onclick=()=>{go(idx+1);auto()};
-const car=$("tr").parentElement;car.onmouseenter=car.onfocusin=()=>{hover=true;auto()};car.onmouseleave=car.onfocusout=()=>{hover=false;auto()};
-car.parentElement.onkeydown=e=>{if(e.key==="ArrowLeft"){go(idx-1);auto()}if(e.key==="ArrowRight"){go(idx+1);auto()}};
-let tx=0;$("tr").addEventListener("touchstart",e=>tx=e.touches[0].clientX,{passive:true});
-$("tr").addEventListener("touchend",e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>40){go(idx+(d<0?1:-1));auto()}});
+  if(idx>=list.length)idx=0;
+  $("dots").textContent="";list.forEach((_,i)=>{const d=document.createElement("button");d.setAttribute("aria-label","Ir para a foto "+(i+1)+" de "+list.length);d.innerHTML='<span class="b"><i></i></span>';d.onclick=()=>go(i);$("dots").appendChild(d)});
+  go(idx,1)}
+function go(i,first){const k=$("tr").children,n=k.length;idx=(i+n)%n;
+  [...k].forEach((s,j)=>{const on=j===idx,it=list[j],z=s.querySelector(".zm");s.classList.toggle("on",on);s.setAttribute("aria-hidden",!on);z.tabIndex=on?0:-1;
+    z.setAttribute("aria-label",on?(it.ph?it.cap:"Ampliar foto"+(it.cap?": "+it.cap:"")):"Ver foto "+(j+1))});
+  [...$("dots").children].forEach((d,j)=>d.setAttribute("aria-current",j===idx));
+  const c=$("capt");c.textContent=list[idx].cap;c.classList.remove("f");void c.offsetWidth;if(!first)c.classList.add("f");center()}
+function auto(){const off=paused||motionOff();$("dots").classList.toggle("run",!off);$("dots").classList.toggle("hold",hold);$("tr").setAttribute("aria-live",off?"polite":"off");
+  $("ppi").textContent=off?"▶":"❚❚";$("pp").setAttribute("aria-pressed",off);$("pp").setAttribute("aria-label",off?"Reproduzir carrossel":"Pausar carrossel")}
+$("dots").addEventListener("animationend",e=>{if(e.animationName==="prog")go(idx+1)});
+$("pp").onclick=()=>{if(motionOff()&&P.nm){P.nm=0;paused=false;applyP();return}paused=!paused;auto()};
+$("pv").onclick=()=>go(idx-1);$("nx").onclick=()=>go(idx+1);
+const gal=$("gal");gal.onmouseenter=gal.onfocusin=()=>{hold=true;auto()};gal.onmouseleave=gal.onfocusout=()=>{if(!lb.classList.contains("on")){hold=false;auto()}};
+gal.onkeydown=e=>{if(e.key==="ArrowLeft")go(idx-1);if(e.key==="ArrowRight")go(idx+1)};
+function swipe(el,f){let x=0;el.addEventListener("touchstart",e=>x=e.touches[0].clientX,{passive:true});el.addEventListener("touchend",e=>{const d=e.changedTouches[0].clientX-x;if(Math.abs(d)>45)f(d<0?1:-1)})}
+swipe($("stg"),d=>go(idx+d));window.addEventListener("resize",center);
+/* lightbox */
+const lb=$("lb");let lbOp=null;
+function lbShow(){const it=list[idx],im=$("lbi");im.src=it.img;im.alt=it.cap||"Foto de evento do Projeto ALETA";$("lbc").textContent=it.cap;$("lbk").textContent=(idx+1)+" / "+list.length;im.classList.remove("a");void im.offsetWidth;im.classList.add("a")}
+function openLb(i){if(!items.length)return;lbOp=document.activeElement;go(i);hold=true;auto();lbShow();lb.classList.add("on");document.body.style.overflow="hidden";$("lbx").focus()}
+function closeLb(){lb.classList.remove("on");document.body.style.overflow="";hold=false;auto();if(lbOp)lbOp.focus()}
+function lbGo(d){go(idx+d);lbShow()}
+$("lbx").onclick=closeLb;$("lbp").onclick=()=>lbGo(-1);$("lbq").onclick=()=>lbGo(1);
+lb.onclick=e=>{if(e.target===lb||e.target.tagName==="FIGURE")closeLb()};
+lb.onkeydown=e=>{if(e.key==="Escape")closeLb();if(e.key==="ArrowLeft")lbGo(-1);if(e.key==="ArrowRight")lbGo(1);
+  if(e.key==="Tab"){const f=[$("lbx"),$("lbp"),$("lbq")],i=f.indexOf(document.activeElement);e.preventDefault();f[(i+(e.shiftKey?-1:1)+3)%3].focus()}};
+swipe(lb,d=>lbGo(d));
 async function load(){try{const r=await fetch("fotos.json?t="+Date.now());if(r.ok){const j=await r.json();if(Array.isArray(j))items=j}}catch(e){}render()}
+/* animações de rolagem */
+root.classList.add("js");
+document.querySelectorAll(".grid,.stats,.logos").forEach(g=>[...g.children].forEach((c,i)=>c.style.setProperty("--d",(i*.1)+"s")));
+document.querySelectorAll(".head,.card,.pc,.stat,.sobre>div:first-child,.ct,.gal,.lt").forEach(e=>e.classList.add("rv"));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);const n=e.target.querySelector&&e.target.querySelector("[data-n]")||(e.target.matches("[data-n]")?e.target:null);if(n)count(n)}}),{threshold:.15});
+document.querySelectorAll(".rv").forEach(e=>io.observe(e));
+setTimeout(()=>document.querySelectorAll(".rv:not(.in)").forEach(e=>{const r=e.getBoundingClientRect();if(r.top<innerHeight)e.classList.add("in")}),1500);
+function count(b){const t=+b.dataset.n;if(motionOff()){b.textContent=t;return}let s=null;b.textContent="0";const f=ts=>{s=s||ts;const p=Math.min(1,(ts-s)/1400);b.textContent=Math.round(t*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+const hd=document.querySelector("header.top"),pg=$("prog");
+function onScroll(){hd.classList.toggle("sc",scrollY>10);const h=document.documentElement.scrollHeight-innerHeight;pg.style.transform="scaleX("+(h>0?scrollY/h:0)+")"}
+addEventListener("scroll",onScroll,{passive:true});onScroll();
 render();applyP();load();
 
 /* GitHub API */
